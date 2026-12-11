@@ -1,0 +1,178 @@
+"""
+datapath.py
+"""
+import glob
+import os
+import pathlib
+
+from . import cmip7_variable_name as vn
+from . import model
+from .basic_terms import Experiment
+
+#
+# The directory where the input data exist.
+#
+_DATAROOT = os.getenv('DATAROOT') or './'
+
+#
+# Mapping from (realm, root) to MIROC filename.
+#
+_MIROC_FILENAME = {
+    'aerosol': {
+    },
+    'atmos': {
+        # 2m
+        'hurs':    ('ATM', 'rh2'),
+        'huss':    ('ATM', 'q2'),
+        'tas':     ('ATM', 'T2'),
+        # 10m
+        'sfcWind': ('ATM', 'uvabs'),
+        'uas':     ('ATM', 'u10'),
+        'vas':     ('ATM', 'v10'),
+        # sfc
+        'pr':      ('ATM', 'prcp'),
+        'prc':     ('ATM', 'prcpc'),
+        'prsn':    ('ATM', 'snfal'),
+        'prw':     ('ATM', 'precw'),
+        'ps':      ('ATM', 'Ps'),
+        'psl':     ('ATM', 'slp'),
+        'tauu':    ('ATM', 'taux'),
+        'tauv':    ('ATM', 'tauy'),
+        'ts':      ('ATM', 'Ts'),
+        # top radiation
+        'rlut':    ('ATM', 'olr'),
+        'rsdt':    ('ATM', 'osrd'),
+        'rsut':    ('ATM', 'osru'),
+        # top radiation (clear-sky)
+        'rlutcs':  ('ATM', 'olrc'),
+        'rsdtcs':  ('ATM', 'osrdc'),
+        'rsutcs':  ('ATM', 'osruc'),
+        # surface radiation
+        'hfls':    ('ATM', 'evap'),
+        'hfss':    ('ATM', 'sens'),
+        'rlds':    ('ATM', 'slrd'),
+        'rlus':    ('ATM', 'slru'),
+        'rsds':    ('ATM', 'ssrd'),
+        'rsus':    ('ATM', 'ssru'),
+        # surface radiation (clear-sky)
+        'rldscs':  ('ATM', 'slrdc'),
+        'rluscs':  ('ATM', 'slruc'),
+        'rsdscs':  ('ATM', 'ssrdc'),
+        'rsuscs':  ('ATM', 'ssruc'),
+        # cloud
+        'ccb':     ('ATM', 'cbase'),
+        'cct':     ('ATM', 'ctop'),
+        'clt':     ('ATM', 'ccover1'),
+        # atmos 3D
+        'hur': ('ATM', 'rh'),
+        'hus': ('ATM', 'q'),
+        'ta':  ('ATM', 'T'),
+        'ua':  ('ATM', 'u'),
+        'va':  ('ATM', 'v'),
+        'wap': ('ATM', 'omg'),
+        'zg':  ('ATM', 'z'),
+        # atmos 3D cloud
+        'cl': ('ATM', 'cldfrc'),
+        'mc': ('ATM', 'cmflx'),
+    },
+    'atmosChem': {
+    },
+    'land': {
+    },
+    'landIce': {
+    },
+    'ocean': {
+        # 2D
+        'sos':    ('OCN', 'sss'),
+        'tos':    ('OCN', 'sst'),
+        'zos':    ('OCN', 'sho'),
+        # 3D
+        'so':     ('OCN', 'so'),
+        'thetao': ('OCN', 'to'),
+        'uo':     ('OCN', 'uo'),
+        'vo':     ('OCN', 'vo'),
+    },
+    'ocnBgchem': {
+    },
+    'seaIce': {
+        'siconc':  ('OCN', 'aig'),
+        'simass':  ('OCN', 'hig'),
+        'sithick': ('OCN', 'hig'),
+    },
+}
+
+#
+# Mapping from CMIP7 compound name to MIROC filename.
+#
+_MIROC_SPECIAL_NAME = {
+    'atmos.ta.tavg-700hPa-hxy-air.day.glb':  'ATM/1dy/T700',
+    'atmos.ta.tavg-850hPa-hxy-air.day.glb':  'ATM/1dy/T850',
+    'atmos.wap.tavg-500hPa-hxy-air.day.glb': 'ATM/1dy/omg500',
+    # 'tpt-*.3hr'
+    'atmos.ps.tpt-u-hxy-u.3hr.glb':     'ATM/3hr-m/Ps',
+    'atmos.uas.tpt-h10m-hxy-u.3hr.glb': 'ATM/3hr-m/u10',
+    'atmos.vas.tpt-h10m-hxy-u.3hr.glb': 'ATM/3hr-m/v10',
+    # tavg-p39-hy-air.day
+    'atmos.ta.tavg-p39-hy-air.day.glb': 'ATM/1dy/Tbar',
+    'atmos.ua.tavg-p39-hy-air.day.glb': 'ATM/1dy/ubar',
+    'atmos.va.tavg-p39-hy-air.day.glb': 'ATM/1dy/vbar',
+    'atmos.zg.tavg-p39-hy-air.day.glb': 'ATM/1dy/zbar',
+}
+
+
+def hist_filename(cmip7name: str) -> pathlib.Path:
+    """
+    Return a filename of a history file (e.g., 'ATM/6hr/L90/T')
+    """
+    if cmip7name in _MIROC_SPECIAL_NAME:
+        return pathlib.Path(_MIROC_SPECIAL_NAME[cmip7name])
+
+    realm, root, suffix, freq, _ = vn.decompose_cmip7_name(cmip7name)
+    _, vert, _, _ = vn.decompose_branding_suffix(suffix)
+
+    realmdir, name = _MIROC_FILENAME[realm][root]
+
+    subdirs = [realmdir]
+
+    if freq in ('1hr', '3hr', '6hr'):
+        subdirs.append(freq)
+    elif freq == 'day':
+        subdirs.append('1dy')
+
+    if vert in ('al', 'alh'):
+        lev = model.GRID_BY_REALM['atmos'].z
+        subdirs.append(f'L{lev}')
+
+    subdirs.append(name)
+    return pathlib.Path(*subdirs)
+
+
+def experiment_path(expt: Experiment, run_no: int) -> pathlib.Path:
+    """
+    Path to the experiment.
+    """
+    return pathlib.Path(_DATAROOT,
+                        expt.name,
+                        expt.label.format(run_no))
+
+
+def list_datapaths(expt: Experiment, run_no: int, cmip7name: str):
+    """
+    List datapaths in the experiment.
+    """
+    exptroot = experiment_path(expt, run_no)
+    path = hist_filename(cmip7name)
+
+    fullpaths = []
+    for year in range(expt.start.year, expt.stop.year):
+        fullpath = exptroot.joinpath(f'y{year:04}', path)
+        fullpaths.append(fullpath)
+
+    return fullpaths
+
+
+def glob_datapaths(rootdir: str, subpattern: str):
+    """
+    List the datapath with glob-pattern.
+    """
+    return [pathlib.Path(x) for x in glob.glob(f'{rootdir}/{subpattern}')]
