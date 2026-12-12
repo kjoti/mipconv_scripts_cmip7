@@ -20,7 +20,7 @@ export GTAX_PATH=${CMIP7_ENV}/share/gtool3/axes
 # Input data / Output directory
 #
 export DATAROOT="/SET/YOUR/INPUT/DATAPATH"
-export OUTDIR=${CMIP7_ENV}/out
+export OUTDIR=${CMIP7_ENV}
 
 [ -d $OUTDIR ] || mkdir $OUTDIR
 

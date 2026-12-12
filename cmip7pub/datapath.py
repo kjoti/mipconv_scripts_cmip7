@@ -30,6 +30,7 @@ _MIROC_FILENAME = {
         'uas':     ('ATM', 'u10'),
         'vas':     ('ATM', 'v10'),
         # sfc
+        'evspsbl': ('ATM', 'evap'),
         'pr':      ('ATM', 'prcp'),
         'prc':     ('ATM', 'prcpc'),
         'prsn':    ('ATM', 'snfal'),
@@ -96,8 +97,6 @@ _MIROC_FILENAME = {
     },
     'seaIce': {
         'siconc':  ('OCN', 'aig'),
-        'simass':  ('OCN', 'hig'),
-        'sithick': ('OCN', 'hig'),
     },
 }
 
@@ -105,6 +104,13 @@ _MIROC_FILENAME = {
 # Mapping from CMIP7 compound name to MIROC filename.
 #
 _MIROC_SPECIAL_NAME = {
+    # tmin.*.day, tmax.*.day
+    'atmos.hurs.tmax-h2m-hxy-u.day.glb': 'ATM/1dy/rh2max',
+    'atmos.hurs.tmin-h2m-hxy-u.day.glb': 'ATM/1dy/rh2min',
+    'atmos.sfcWind.tmax-h10m-hxy-u.day.glb': 'ATM/1dy/uvabsmax',
+    'atmos.tas.tmax-h2m-hxy-u.day.glb': 'ATM/1dy/T2max',
+    'atmos.tas.tmin-h2m-hxy-u.day.glb': 'ATM/1dy/T2min',
+    # plev
     'atmos.ta.tavg-700hPa-hxy-air.day.glb':  'ATM/1dy/T700',
     'atmos.ta.tavg-850hPa-hxy-air.day.glb':  'ATM/1dy/T850',
     'atmos.wap.tavg-500hPa-hxy-air.day.glb': 'ATM/1dy/omg500',

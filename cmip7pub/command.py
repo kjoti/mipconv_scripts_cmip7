@@ -20,11 +20,10 @@ if _MIPCONV_EXE is None:
 # Mapping from root names to variable options (for MIROC).
 #
 _VARIABLE_OPTION = {
-    'evspsbl': ["=u'kg m-2 s-1'", "=e'2.5e6 /'"],
+    'evspsbl': ["=ukg m-2 s-1", "=e2.5e6 /"],
     'rtmt': ['=pup'],
     'tauu': ["=pup"],
     'tauv': ["=pup"],
-    'simass': ["=ug/cm", "=e'0.9 *'"],  # Ice density 0.9 g/cm3
 }
 
 
