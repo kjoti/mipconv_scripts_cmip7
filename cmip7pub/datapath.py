@@ -114,10 +114,6 @@ _MIROC_SPECIAL_NAME = {
     'atmos.ta.tavg-700hPa-hxy-air.day.glb':  'ATM/1dy/T700',
     'atmos.ta.tavg-850hPa-hxy-air.day.glb':  'ATM/1dy/T850',
     'atmos.wap.tavg-500hPa-hxy-air.day.glb': 'ATM/1dy/omg500',
-    # 'tpt-*.3hr'
-    'atmos.ps.tpt-u-hxy-u.3hr.glb':     'ATM/3hr-m/Ps',
-    'atmos.uas.tpt-h10m-hxy-u.3hr.glb': 'ATM/3hr-m/u10',
-    'atmos.vas.tpt-h10m-hxy-u.3hr.glb': 'ATM/3hr-m/v10',
     # tavg-p39-hy-air.day
     'atmos.ta.tavg-p39-hy-air.day.glb': 'ATM/1dy/Tbar',
     'atmos.ua.tavg-p39-hy-air.day.glb': 'ATM/1dy/ubar',
