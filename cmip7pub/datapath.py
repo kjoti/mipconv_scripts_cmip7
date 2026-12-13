@@ -19,12 +19,21 @@ _DATAROOT = os.getenv('DATAROOT') or './'
 #
 _MIROC_FILENAME = {
     'aerosol': {
+        'abs550aer':   ('ATM', 'tauta'),
+        'od550aer':    ('ATM', 'taut'),
+        'od550bc':     ('ATM', 'taubc'),
+        'od550dust':   ('ATM', 'taudu'),
+        'od550lt1aer': ('ATM', 'tautf'),
+        'od550oa':     ('ATM', 'tauoc'),
+        'od550so4':    ('ATM', 'tausu'),
+        'od550ss':     ('ATM', 'tausa'),
     },
     'atmos': {
         # 2m
         'hurs':    ('ATM', 'rh2'),
         'huss':    ('ATM', 'q2'),
         'tas':     ('ATM', 'T2'),
+        'tdps':    ('ATM', 'Td2'),
         # 10m
         'sfcWind': ('ATM', 'uvabs'),
         'uas':     ('ATM', 'u10'),
@@ -34,12 +43,16 @@ _MIROC_FILENAME = {
         'pr':      ('ATM', 'prcp'),
         'prc':     ('ATM', 'prcpc'),
         'prsn':    ('ATM', 'snfal'),
-        'prw':     ('ATM', 'precw'),
+        'prsnc':   ('ATM', 'snfalc'),
         'ps':      ('ATM', 'Ps'),
         'psl':     ('ATM', 'slp'),
         'tauu':    ('ATM', 'taux'),
         'tauv':    ('ATM', 'tauy'),
         'ts':      ('ATM', 'Ts'),
+        # water path (water := liquid + ice)
+        'prw':     ('ATM', 'precw'),
+        'clivic':  ('ATM', 'iwpc'),
+        'clwvic':  ('ATM', 'twpc'),
         # top radiation
         'rlut':    ('ATM', 'olr'),
         'rsdt':    ('ATM', 'osrd'),
@@ -75,6 +88,44 @@ _MIROC_FILENAME = {
         # atmos 3D cloud
         'cl': ('ATM', 'cldfrc'),
         'mc': ('ATM', 'cmflx'),
+        # ratiation 3D
+        'rld': ('ATM', 'rfxld'),
+        'rlu': ('ATM', 'rfxlu'),
+        'rsd': ('ATM', 'rfxsd'),
+        'rsu': ('ATM', 'rfxsu'),
+        # ratiation 3D (clear-sky)
+        'rldcs': ('ATM', 'rfxlcd'),
+        'rlucs': ('ATM', 'rfxlcu'),
+        'rsdcs': ('ATM', 'rfxscd'),
+        'rsucs': ('ATM', 'rfxscu'),
+        # atmos 3D tendency of temperature
+        'tnta':     ('ATM', 'dtdyn'),
+        'tntc':     ('ATM', 'dtcum'),
+        'tntmp':    ('ATM', 'dtphy'),
+        'tntscpbl': ('ATM', 'dtlsc'),
+        'tntrl':    ('ATM', 'dtradl'),
+        'tntrs':    ('ATM', 'dtrads'),
+        # atmos 3D tendency of temperature
+        'tnhusa':     ('ATM', 'dqdyn'),
+        'tnhusc':     ('ATM', 'dqcum'),
+        'tnhusmp':    ('ATM', 'dqphy'),
+        'tnhusscpbl': ('ATM', 'dqlsc'),
+        # column density of aerosol
+        'loadbc':     ('ATM', 'colbc'),
+        'loaddust':   ('ATM', 'coldu'),
+        'loadoa':     ('ATM', 'coloc'),
+        'loadso4':    ('ATM', 'colsu'),
+        'loadss':     ('ATM', 'colsa'),
+        # ISCCP
+        'albisccp': ('ATM', 'meanalbedocld'),
+        'clisccp':  ('ATM', 'clisccp'),
+        'cltisccp': ('ATM', 'cltisccp'),
+        'pctisccp': ('ATM', 'pctisccp'),
+        # CALIPSO
+        'clhcalipso': ('ATM', 'clhcalipso'),
+        'cllcalipso': ('ATM', 'cllcalipso'),
+        'clmcalipso': ('ATM', 'clmcalipso'),
+        'cltcalipso': ('ATM', 'cltcalipso'),
     },
     'atmosChem': {
     },
@@ -84,14 +135,21 @@ _MIROC_FILENAME = {
     },
     'ocean': {
         # 2D
+        'rsntds': ('OCN', 'swabs'),
         'sos':    ('OCN', 'sss'),
+        'tauuo':  ('OCN', 'otaux'),
+        'tauvo':  ('OCN', 'otauy'),
         'tos':    ('OCN', 'sst'),
+        'wfo':    ('OCN', 'fw'),
         'zos':    ('OCN', 'sho'),
         # 3D
+        'hfx':    ('OCN', 'ftx'),
+        'hfy':    ('OCN', 'fty'),
         'so':     ('OCN', 'so'),
         'thetao': ('OCN', 'to'),
         'uo':     ('OCN', 'uo'),
         'vo':     ('OCN', 'vo'),
+        'wo':     ('OCN', 'wzc'),
     },
     'ocnBgchem': {
     },
