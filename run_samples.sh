@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# run_tier1.sh
+# run_samples.sh
 #
 export CMIP7_ENV=${HOME}/cmip7_env
 
@@ -17,7 +17,7 @@ export MIPCONV_EXE=${CMIP7_ENV}/bin/mipconv
 export GTAX_PATH=${CMIP7_ENV}/share/gtool3/axes
 
 #
-# Input data / Output directory
+# Input/Output directory
 #
 export DATAROOT="/SET/YOUR/INPUT/DATAPATH"
 export OUTDIR=${CMIP7_ENV}
