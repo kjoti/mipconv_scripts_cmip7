@@ -16,6 +16,10 @@ _MIPCONV_EXE = os.getenv('MIPCONV_EXE')
 if _MIPCONV_EXE is None:
     raise RuntimeError('The environment variable MIPCONV_EXE must be set.')
 
+# FIX LATER
+_CMIP7_ENV = os.getenv('CMIP7_ENV') or './'
+_DEPTHFILE = f'{_CMIP7_ENV}/data/depth'
+
 #
 # Mapping from root names to variable options (for MIROC).
 #
@@ -45,6 +49,15 @@ def _batch_size(one_size: float) -> int:
     return prev
 
 
+def _list_replace_lastpart(filenames, name, level=1):
+    paths = []
+    for x in filenames:
+        y = pathlib.Path(*x.parts[0:-level])
+        paths.append(y.joinpath(name))
+
+    return paths
+
+
 def mipconv(outdir: pathlib.Path, expt: Experiment, run_no: int,
             cmip7name: str,
             datapaths: list[pathlib.Path]):
@@ -53,7 +66,14 @@ def mipconv(outdir: pathlib.Path, expt: Experiment, run_no: int,
 
     run_no: run number (1, 2, ...)
     """
-    realm, root, suffix, _, _ = vn.decompose_cmip7_name(cmip7name)
+    realm, root, suffix, freq, _ = vn.decompose_cmip7_name(cmip7name)
+    temp, vert, _, _ = vn.decompose_branding_suffix(suffix)
+
+    is_alevel = vert in ('al', 'alh')
+    is_olevel = vert in ('ol', 'olh')
+    if is_olevel:
+        # 'OCN/sho' or 'OCN/1dy/sh'
+        etafile = 'sh' if freq == 'day' else 'sho'
 
     branded = vn.branded_variable(root, suffix)
 
@@ -92,7 +112,22 @@ def mipconv(outdir: pathlib.Path, expt: Experiment, run_no: int,
             mipconv_argv += _VARIABLE_OPTION[root]
 
         for batch in batches:
-            subprocess.run(mipconv_argv + list(batch), check=True)
+            # zf_argv: arguments for z factors.
+            zf_argv = []
+            if is_alevel:
+                # hybrid sigma pressure coordinate (ps)
+                zf_argv.append(':ps1' if temp == 'tpt' else ':ps')
+                zf_argv.extend(_list_replace_lastpart(batch, 'Ps', 2))
+            elif is_olevel:
+                # ocean sigma over z coordinate (eta, depth)
+                zf_argv.append(':eta')
+                zf_argv.append('=e-999.0 0. subst')
+                zf_argv.extend(_list_replace_lastpart(batch, etafile))
+                zf_argv.append(':depth')
+                zf_argv.append('=e-999.0 0. subst')
+                zf_argv.append(_DEPTHFILE)
+
+            subprocess.run(mipconv_argv + list(batch) + zf_argv, check=True)
 
     finally:
         os.unlink(user_input)
