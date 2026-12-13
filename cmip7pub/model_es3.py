@@ -8,11 +8,11 @@ from .basic_terms import GridSize
 #
 # `GridSize` is also used to determine the batch size.
 #
-_GRID_T85ATM = GridSize(256, 128, 40, "g123", "250 km")
-_GRID_T85LND = GridSize(256, 128, 6,  "g123", "250 km")
-_GRID_T85SFC = GridSize(256, 128, 1,  "g123", "250 km")
-_GRID_MED52  = GridSize(360, 256, 63, "g124", "100 km")
-_GRID_SEAICE = GridSize(360, 256, 5,  "g124", "100 km")
+_GRID_T85ATM = GridSize(256, 128, 40, "g266", "250 km")
+_GRID_T85LND = GridSize(256, 128, 6,  "g266", "250 km")
+_GRID_T85SFC = GridSize(256, 128, 1,  "g266", "250 km")
+_GRID_MED52  = GridSize(360, 256, 63, "g269", "100 km")
+_GRID_SEAICE = GridSize(360, 256, 5,  "g269", "100 km")
 
 #
 # Mapping: `realm` to Grid
