@@ -130,8 +130,12 @@ def check_preconditions():
     for v in itertools.chain.from_iterable(_VARIABLES):
         try:
             cmip7pub.vn.validate_cmip7_name(v)
+            _ = cmip7pub.datapath.hist_filename(v)
         except cmip7pub.cv_utils.InvalidName:
-            print(f'{v}: No such variable', file=sys.stderr)
+            print(f'{v}: No such variable in MIP tables', file=sys.stderr)
+            err_found = True
+        except KeyError:
+            print(f'{v}: Unsupported variable (No datapath)', file=sys.stderr)
             err_found = True
 
     if err_found:
