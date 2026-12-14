@@ -105,7 +105,7 @@ _MIROC_FILENAME = {
         'tntscpbl': ('ATM', 'dtlsc'),
         'tntrl':    ('ATM', 'dtradl'),
         'tntrs':    ('ATM', 'dtrads'),
-        # atmos 3D tendency of temperature
+        # atmos 3D tendency of humidity
         'tnhusa':     ('ATM', 'dqdyn'),
         'tnhusc':     ('ATM', 'dqcum'),
         'tnhusmp':    ('ATM', 'dqphy'),
