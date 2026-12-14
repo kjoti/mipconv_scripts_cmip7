@@ -19,6 +19,9 @@ _VARIABLES = [
         "atmos.hurs.tavg-h2m-hxy-u.mon.glb",
         "atmos.huss.tavg-h2m-hxy-u.mon.glb",
         "atmos.pr.tavg-u-hxy-u.mon.glb",
+        "atmos.prc.tavg-u-hxy-u.mon.glb",
+        "atmos.prsn.tavg-u-hxy-u.mon.glb",
+        "atmos.prw.tavg-u-hxy-u.mon.glb",
         "atmos.ps.tavg-u-hxy-u.mon.glb",
         "atmos.psl.tavg-u-hxy-u.mon.glb",
         "atmos.rlds.tavg-u-hxy-u.mon.glb",
@@ -51,6 +54,16 @@ _VARIABLES = [
         "atmos.va.tavg-p19-hxy-air.mon.glb",
         "atmos.wap.tavg-p19-hxy-air.mon.glb",
         "atmos.zg.tavg-p19-hxy-air.mon.glb",
+    ],
+    [   # mon alev
+        "atmos.cl.tavg-al-hxy-u.mon.glb",
+    ],
+    [   # mon olev
+        "ocean.so.tavg-ol-hxy-sea.mon.glb",
+        "ocean.thetao.tavg-ol-hxy-sea.mon.glb",
+        "ocean.uo.tavg-ol-hxy-sea.mon.glb",
+        "ocean.vo.tavg-ol-hxy-sea.mon.glb",
+        "ocean.wo.tavg-ol-hxy-sea.mon.glb",
     ],
     [   # day 2D
         "atmos.clt.tavg-u-hxy-u.day.glb",
