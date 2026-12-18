@@ -141,7 +141,6 @@ _MIROC_FILENAME = {
         'tauvo':  ('OCN', 'otauy'),
         'tos':    ('OCN', 'sst'),
         'wfo':    ('OCN', 'fw'),
-        'zos':    ('OCN', 'sho'),
         # 3D
         'hfx':    ('OCN', 'ftx'),
         'hfy':    ('OCN', 'fty'),

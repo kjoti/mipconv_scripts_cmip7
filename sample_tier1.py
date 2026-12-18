@@ -81,7 +81,6 @@ _VARIABLES = [
         "atmos.vas.tavg-h10m-hxy-u.day.glb",
         "ocean.sos.tavg-u-hxy-sea.day.glb",
         "ocean.tos.tavg-u-hxy-sea.day.glb",
-        "ocean.zos.tavg-u-hxy-sea.day.glb",
         "seaIce.siconc.tavg-u-hxy-u.day.glb",
     ],
     [   # day p19
