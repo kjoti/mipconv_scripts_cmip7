@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 from . import cmip7_variable_name as vn
-from . import model
+from . import datapath, model
 from .basic_terms import Experiment
 from .cmor_user_input import gen_user_input
 
@@ -71,14 +71,24 @@ def mipconv(outdir: pathlib.Path, expt: Experiment, run_no: int,
 
     is_alevel = vert in ('al', 'alh')
     is_olevel = vert in ('ol', 'olh')
-    if is_olevel:
-        # 'OCN/sho' or 'OCN/1dy/sh'
-        etafile = 'sh' if freq == 'day' else 'sho'
 
     branded = vn.branded_variable(root, suffix)
 
-    onesize = model.estimate_size_per_year(cmip7name)
-    batches = itertools.batched(datapaths, _batch_size(onesize))
+    batch_size = _batch_size(model.estimate_size_per_year(cmip7name))
+    batches = itertools.batched(datapaths, batch_size)
+
+    if is_alevel:
+        # ps as z-factor.
+        psname = f'atmos.ps.{temp}-u-hxy-u.{freq}.glb'
+        psfiles = datapath.list_datapaths(expt, run_no, psname)
+        ps_batches = itertools.batched(psfiles, batch_size)
+    if is_olevel:
+        # eta as z-factor (zos is unavailable).
+        tosname = f'ocean.tos.{temp}-u-hxy-sea.{freq}.glb'
+        etafiles = datapath.list_datapaths(expt, run_no, tosname)
+        etaname = 'sh' if freq == 'day' else 'sho'
+        etafiles = _list_replace_lastpart(etafiles, etaname)
+        eta_batches = itertools.batched(etafiles, batch_size)
 
     # user input (JSON) as a temporary file.
     fd, user_input = tempfile.mkstemp('.json', 'cmor_')
@@ -117,12 +127,12 @@ def mipconv(outdir: pathlib.Path, expt: Experiment, run_no: int,
             if is_alevel:
                 # hybrid sigma pressure coordinate (ps)
                 zf_argv.append(':ps1' if temp == 'tpt' else ':ps')
-                zf_argv.extend(_list_replace_lastpart(batch, 'Ps', 2))
+                zf_argv.extend(next(ps_batches))
             elif is_olevel:
                 # ocean sigma over z coordinate (eta, depth)
                 zf_argv.append(':eta')
                 zf_argv.append('=e-999.0 0. subst')
-                zf_argv.extend(_list_replace_lastpart(batch, etafile))
+                zf_argv.extend(next(eta_batches))
                 zf_argv.append(':depth')
                 zf_argv.append('=e-999.0 0. subst')
                 zf_argv.append(_DEPTHFILE)

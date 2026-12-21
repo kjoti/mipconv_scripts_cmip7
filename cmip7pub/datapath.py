@@ -179,19 +179,11 @@ _MIROC_SPECIAL_NAME = {
 }
 
 
-def hist_filename(cmip7name: str) -> pathlib.Path:
+def subdirs_in_hist(freq: str, vert: str) -> pathlib.Path:
     """
-    Return a filename of a history file (e.g., 'ATM/6hr/L90/T')
+    Return a list of subdirs in history file.
     """
-    if cmip7name in _MIROC_SPECIAL_NAME:
-        return pathlib.Path(_MIROC_SPECIAL_NAME[cmip7name])
-
-    realm, root, suffix, freq, _ = vn.decompose_cmip7_name(cmip7name)
-    _, vert, _, _ = vn.decompose_branding_suffix(suffix)
-
-    realmdir, name = _MIROC_FILENAME[realm][root]
-
-    subdirs = [realmdir]
+    subdirs = []
 
     if freq in ('1hr', '3hr', '6hr'):
         subdirs.append(freq)
@@ -202,8 +194,23 @@ def hist_filename(cmip7name: str) -> pathlib.Path:
         lev = model.GRID_BY_REALM['atmos'].z
         subdirs.append(f'L{lev}')
 
-    subdirs.append(name)
     return pathlib.Path(*subdirs)
+
+
+def hist_filename(cmip7name: str) -> pathlib.Path:
+    """
+    Return a filename of a history file (e.g., 'ATM/6hr/L90/T')
+    """
+    if cmip7name in _MIROC_SPECIAL_NAME:
+        return pathlib.Path(_MIROC_SPECIAL_NAME[cmip7name])
+
+    realm, root, suffix, freq, _ = vn.decompose_cmip7_name(cmip7name)
+    _, vert, _, _ = vn.decompose_branding_suffix(suffix)
+
+    topdir, name = _MIROC_FILENAME[realm][root]
+    subdirs = subdirs_in_hist(freq, vert)
+
+    return pathlib.Path(topdir, subdirs, name)
 
 
 def experiment_path(expt: Experiment, run_no: int) -> pathlib.Path:
