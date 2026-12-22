@@ -4,8 +4,10 @@ sample_tier1.py
 import itertools
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
+import tempfile
 
 import cmip7pub
 
@@ -129,7 +131,9 @@ def check_preconditions():
     for v in itertools.chain.from_iterable(_VARIABLES):
         try:
             cmip7pub.vn.validate_cmip7_name(v)
-            _ = cmip7pub.datapath.hist_filename(v)
+            expr = cmip7pub.preprocess.expr_of_preprocess(v)
+            if expr is None:
+                _ = cmip7pub.datapath.hist_filename(v)
         except cmip7pub.cv_utils.InvalidName:
             print(f'{v}: No such variable in MIP tables', file=sys.stderr)
             err_found = True
@@ -141,7 +145,34 @@ def check_preconditions():
         sys.exit(1)
 
 
-def process_eachrun(exp_id: str, run_no: int, variables: list[str]):
+def process_var_with_expr(expt: cmip7pub.Experiment, run_no: int,
+                          name: str, expr: str, tmpdir: str):
+    """
+    Process a variable with the preprocess (`expr`)
+    """
+    in_data = cmip7pub.data_for_preprocess(expt, run_no, name)
+    for x in in_data:
+        for path in x.paths:
+            if not path.is_file():
+                raise NoData(f'{path}: No such file')
+
+    tmpfiles = cmip7pub.apply_expression(tmpdir, in_data, expr)
+    cmip7pub.mipconv(_OUTDIR, expt, run_no, name, tmpfiles)
+
+
+def process_var(expt: cmip7pub.Experiment, run_no: int, name: str):
+    """
+    Process a variable (as it is).
+    """
+    datapaths = cmip7pub.datapath.list_datapaths(expt, run_no, name)
+    for path in datapaths:
+        if not path.is_file():
+            raise NoData(f'{path}: No such file')
+
+    cmip7pub.mipconv(_OUTDIR, expt, run_no, name, datapaths)
+
+
+def process_run(exp_id: str, run_no: int, cmip7names: list[str]):
     """
     exp_id: experimental id (defined in CV)
     run_no: run number (1, 2, ...)
@@ -156,14 +187,17 @@ def process_eachrun(exp_id: str, run_no: int, variables: list[str]):
         print(f'{exptroot}: No such data directory')
         return
 
-    for var in variables:
+    for name in cmip7names:
         try:
-            datapaths = cmip7pub.datapath.list_datapaths(expt, run_no, var)
-            for path in datapaths:
-                if not path.is_file():
-                    raise NoData(f'{path}: No such file')
-
-            cmip7pub.mipconv(_OUTDIR, expt, run_no, var, datapaths)
+            expr = cmip7pub.preprocess.expr_of_preprocess(name)
+            if expr is not None:
+                tmpdir = tempfile.mkdtemp()
+                try:
+                    process_var_with_expr(expt, run_no, name, expr, tmpdir)
+                finally:
+                    shutil.rmtree(tmpdir)
+            else:
+                process_var(expt, run_no, name)
 
         except subprocess.CalledProcessError:
             sys.exit(1)
@@ -174,7 +208,7 @@ def process_eachrun(exp_id: str, run_no: int, variables: list[str]):
 
 def main():
     check_preconditions()
-    process_eachrun('scen7-h', 1, _VARIABLES[0])
+    process_run('scen7-h', 1, _VARIABLES[0])
 
 
 if __name__ == '__main__':

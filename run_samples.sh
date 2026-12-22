@@ -16,12 +16,17 @@ export CMOR_DRS_VERSION="v20261211"
 export MIPCONV_EXE=${CMIP7_ENV}/bin/mipconv
 export GTAX_PATH=${CMIP7_ENV}/share/gtool3/axes
 
+# touza/chak
+export CHAK_EXE=${CMIP7_ENV}/bin/chak
+
 #
 # Input/Output directory
 #
 export DATAROOT="/SET/YOUR/INPUT/DATAPATH"
 export OUTDIR=${CMIP7_ENV}
+export TMPDIR=${CMIP7_ENV}/tmp
 
 [ -d $OUTDIR ] || mkdir $OUTDIR
+[ -d $TMPDIR ] || mkdir $TMPDIR
 
 python3 sample_tier1.py

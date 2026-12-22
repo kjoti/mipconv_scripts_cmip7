@@ -1,6 +1,7 @@
 """
 basic_terms.py
 """
+import pathlib
 from dataclasses import dataclass
 from enum import Enum, StrEnum, auto
 
@@ -117,3 +118,15 @@ class Variant:
 
     def __str__(self):
         return f'r{self.r}i{self.i}p{self.p}f{self.f}'
+
+
+@dataclass
+class Datafile:
+    """
+    Named datafile (a set of paths).
+
+    `name`: the name of data
+    `paths`: a set of paths
+    """
+    name: str = ""
+    paths: tuple[pathlib.Path, ...] = ()

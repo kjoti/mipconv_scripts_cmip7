@@ -21,3 +21,4 @@ from . import cmip7_variable_name as vn
 
 from . import datapath, experiment, model
 from .command import *
+from .preprocess import *
