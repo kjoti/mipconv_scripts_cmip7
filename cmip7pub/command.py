@@ -98,7 +98,6 @@ def mipconv(outdir: pathlib.Path, expt: Experiment, run_no: int,
         # Generate user input JSON.
         with open(user_input, 'w') as fp:
             str_json = gen_user_input(expt.name, run_no, cmip7name)
-            print(str_json)
             fp.write(str_json)
 
         grid_mapping = realm in ('ocean', 'ocnBgchem', 'seaIce')
