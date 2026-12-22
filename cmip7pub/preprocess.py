@@ -13,15 +13,25 @@ _CHAK_EXE = os.getenv('CHAK_EXE') or '/bin/false'
 
 _PREPROCESS_EXPRS = {
     # expressions used in `chak`
+    'aerosol': {
+        'airmass': 'ATM:dens ATM:delz MUL',
+    },
     'atmos': {
         'cli': 'ATM:qicec ATM:qicel ATM:qsnowl ADD ADD',
         'clw': 'ATM:qliqc ATM:qliql ATM:qrainl ADD ADD',
         'clivi': 'ATM:iwpc ATM:iwpl ATM:swp ADD ADD',
         'clwvi': 'ATM:twpc ATM:twpl ATM:rwp ATM:swp ADD ADD ADD',
         'rsutcs': 'ATM:osrc ATM:osrd ADD',
-        'tnhus': 'ATM:dqdyn  ATM:dqphy ADD',
-        'tnt':   'ATM:dtdyn  ATM:dtphy ADD',
-        'tntr':  'ATM:dtrads ATM:dtradl ADD',
+        'tnhus':  'ATM:dqdyn  ATM:dqphy ADD',
+        'tnhusc': 'ATM:dqcum ATM:dqvscn ADD',
+        'tnhusscpbl': 'ATM:dqlsc ATM:dqvdf ATM:dqcph ADD ADD',
+        'tnt':  'ATM:dtdyn ATM:dtphy ADD',
+        'tntc': 'ATM:dtcum ATM:dtscn ADD',
+        'tntr': 'ATM:dtrads ATM:dtradl ADD',
+        'tntscpbl': 'ATM:dtlsc ATM:dtvdf ATM:dtcph ADD ADD',
+    },
+    'ocean': {
+        'zos': 'OCN:sho OCN:hig 0.9 MUL OCN:hsg 0.33 MUL ADD ADD',
     },
 }
 
