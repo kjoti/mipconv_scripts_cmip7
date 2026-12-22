@@ -65,6 +65,10 @@ def data_for_preprocess(expt: Experiment, run_no: int,
     for term in filter(lambda x: ':' in x, terms):
         topdir, name = term.split(':')
 
+        # 'OCN/1dy/sho' => 'OCN/1dy/sh' (SYSIN error)
+        if topdir == 'OCN' and name == 'sho' and freq == 'day':
+            name = 'sh'
+
         filename = pathlib.Path(topdir, subdirs, name)
 
         paths = []
