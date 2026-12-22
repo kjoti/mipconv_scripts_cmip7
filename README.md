@@ -15,6 +15,7 @@
 * [MIP tables](https://github.com/WCRP-CMIP/cmip7-cmor-tables)
 * [mipconv](https://github.com/kjoti/mipconv)
 * [軸ファイル](https://github.com/kjoti/cmip7_axes)
+* [touza/chak](https://github.com/saitofuyuki/touza) （前処理を必要とする場合）
 * Python (>= 3.11)
 
 ## 環境変数の設定
@@ -32,6 +33,13 @@ CV のテーブルは `${MIP_TABLE_DIR}/../tables-cvs/cmor-cvs.json` にあり�
 
 ### `MIPCONV_EXE` （必須）
 コマンド `mipconv` の実行ファイルを絶対パスで指定してください．
+
+### `CHAK_EXE`
+コマンド `chak` の実行ファイルを絶対パスで指定してください．
+`mipconv` 単体では出来ない処理（例えば，olr + osr のような異なるファイルを
+用いた演算）を前処理として行う場合は，`chak` を利用しています．
+もし，そのような前処理を必要とする変換を行わないのであれば，
+`chak` なしでもスクリプトは動作します．
 
 ### `GTAX_PATH` （必須）
 軸ファイルのパスを指定してください．
@@ -52,6 +60,13 @@ CV のテーブルは `${MIP_TABLE_DIR}/../tables-cvs/cmor-cvs.json` にあり�
 ### `OUTDIR`
 変換後のファイルの出力先を指定します．
 無指定の場合，カレントディレクトリになります．
+
+### `TMPDIR`
+テンポラリファイルを作成するディレクトリを指定します．
+テンポラリファイルは CMOR が要求する入力ファイル（JSON）や
+前処理データファイルの出力先に使用されます．
+JSON ファイルは小さく問題ないですが，前処理データファイルは
+数十 GB になりえるので十分なサイズが確保できる場所を指定してください．
 
 # 実行
 実行方法は `run_samples.sh` を参照してください．
