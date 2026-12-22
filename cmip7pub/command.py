@@ -25,7 +25,6 @@ _DEPTHFILE = f'{_CMIP7_ENV}/data/depth'
 #
 _VARIABLE_OPTION = {
     'evspsbl': ["=ukg m-2 s-1", "=e2.5e6 /"],
-    'rtmt': ['=pup'],
     'tauu': ["=pup"],
     'tauv': ["=pup"],
 }
