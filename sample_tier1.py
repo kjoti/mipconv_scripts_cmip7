@@ -15,6 +15,9 @@ _OUTDIR = pathlib.Path(os.getenv('OUTDIR') or './')
 
 _VARIABLES = [
     [   # mon 2D
+        "atmos.clivi.tavg-u-hxy-u.mon.glb",
+        "atmos.clt.tavg-u-hxy-u.mon.glb",
+        "atmos.clwvi.tavg-u-hxy-u.mon.glb",
         "atmos.evspsbl.tavg-u-hxy-u.mon.glb",
         "atmos.hfls.tavg-u-hxy-u.mon.glb",
         "atmos.hfss.tavg-u-hxy-u.mon.glb",
@@ -29,6 +32,7 @@ _VARIABLES = [
         "atmos.rlds.tavg-u-hxy-u.mon.glb",
         "atmos.rldscs.tavg-u-hxy-u.mon.glb",
         "atmos.rlus.tavg-u-hxy-u.mon.glb",
+        "atmos.rluscs.tavg-u-hxy-u.mon.glb",
         "atmos.rlut.tavg-u-hxy-u.mon.glb",
         "atmos.rlutcs.tavg-u-hxy-u.mon.glb",
         "atmos.rsds.tavg-u-hxy-u.mon.glb",
@@ -37,6 +41,7 @@ _VARIABLES = [
         "atmos.rsus.tavg-u-hxy-u.mon.glb",
         "atmos.rsuscs.tavg-u-hxy-u.mon.glb",
         "atmos.rsut.tavg-u-hxy-u.mon.glb",
+        "atmos.rsutcs.tavg-u-hxy-u.mon.glb",
         "atmos.sfcWind.tavg-h10m-hxy-u.mon.glb",
         "atmos.tas.tavg-h2m-hxy-u.mon.glb",
         "atmos.tauu.tavg-u-hxy-u.mon.glb",
@@ -46,6 +51,7 @@ _VARIABLES = [
         "atmos.vas.tavg-h10m-hxy-u.mon.glb",
         "ocean.sos.tavg-u-hxy-sea.mon.glb",
         "ocean.tos.tavg-u-hxy-sea.mon.glb",
+        "ocean.zos.tavg-u-hxy-sea.mon.glb",
         "seaIce.siconc.tavg-u-hxy-u.mon.glb",
     ],
     [   # mon p19
@@ -59,6 +65,8 @@ _VARIABLES = [
     ],
     [   # mon alev
         "atmos.cl.tavg-al-hxy-u.mon.glb",
+        "atmos.cli.tavg-al-hxy-u.mon.glb",
+        "atmos.clw.tavg-al-hxy-u.mon.glb",
     ],
     [   # mon olev
         "ocean.so.tavg-ol-hxy-sea.mon.glb",
@@ -84,6 +92,7 @@ _VARIABLES = [
         "ocean.sos.tavg-u-hxy-sea.day.glb",
         "ocean.tos.tavg-u-hxy-sea.day.glb",
         "seaIce.siconc.tavg-u-hxy-u.day.glb",
+        "ocean.zos.tavg-u-hxy-sea.day.glb",
     ],
     [   # day p19
         "atmos.hur.tavg-p19-hxy-air.day.glb",

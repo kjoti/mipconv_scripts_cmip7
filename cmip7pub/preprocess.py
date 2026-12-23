@@ -26,6 +26,7 @@ _PREPROCESS_EXPRS = {
         'clw': 'ATM:qliqc ATM:qliql ATM:qrainl ADD ADD',
         'clivi': 'ATM:iwpc ATM:iwpl ATM:swp ADD ADD',
         'clwvi': 'ATM:twpc ATM:twpl ATM:rwp ATM:swp ADD ADD ADD',
+        'rluscs': 'ATM:slrc ATM:slrdc ADD',
         'rsutcs': 'ATM:osrc ATM:osrd ADD',
         'rtmt': 'ATM:olr ATM:osr ADD -1.0 MUL',
         'tnhus':  'ATM:dqdyn  ATM:dqphy ADD',

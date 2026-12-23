@@ -41,6 +41,7 @@ _MIROC_FILENAME = {
         'wetss':       ('ATM', 'weftsa'),
         # cloud
         'cdnc':        ('ATM', 'cmpclu'),
+        'reffclwtop':  ('ATM', 'cmpctr'),
         # backscatter/extinction
         'bs550aer':    ('ATM', 'cbak'),
         'ec550aer':    ('ATM', 'cext'),
