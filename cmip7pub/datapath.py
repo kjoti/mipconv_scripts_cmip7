@@ -20,7 +20,7 @@ _DATAROOT = os.getenv('DATAROOT') or './'
 _MIROC_FILENAME = {
     'aerosol': {
         'abs550aer':   ('ATM', 'tauta'),
-        'depdust':     ('ATM', 'tdtftdu'),
+        'depdust':     ('ATM', 'tdftdu'),
         'dryso2':      ('ATM', 'drfso2'),
         'emibc':       ('ATM', 'emitfbc'),
         'emidms':      ('ATM', 'emitfdms'),
