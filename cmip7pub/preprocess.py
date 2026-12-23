@@ -15,6 +15,11 @@ _PREPROCESS_EXPRS = {
     # expressions used in `chak`
     'aerosol': {
         'airmass': 'ATM:dens ATM:delz MUL',
+        'drybc':   'ATM:dtftbc ATM:grftbc ADD',
+        'drydust': 'ATM:dtftdu ATM:grftdu ADD',
+        'dryoa':   'ATM:dtftoc ATM:grftoc ADD',
+        'dryso4':  'ATM:dtftsu ATM:grftsu ADD',
+        'dryss':   'ATM:dtftsa ATM:grftsa ADD',
     },
     'atmos': {
         'cli': 'ATM:qicec ATM:qicel ATM:qsnowl ADD ADD',

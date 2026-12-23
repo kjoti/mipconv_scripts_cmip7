@@ -21,11 +21,7 @@ _MIROC_FILENAME = {
     'aerosol': {
         'abs550aer':   ('ATM', 'tauta'),
         'depdust':     ('ATM', 'tdtftdu'),
-        'drybc':       ('ATM', 'drftbc'),
-        'drydust':     ('ATM', 'drftdu'),
         'dryso2':      ('ATM', 'drfso2'),
-        'dryso4':      ('ATM', 'drftsu'),
-        'dryss':       ('ATM', 'drftsa'),
         'emibc':       ('ATM', 'emitfbc'),
         'emidms':      ('ATM', 'emitfdms'),
         'emidust':     ('ATM', 'emitfdu'),
