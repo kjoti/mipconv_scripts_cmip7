@@ -8,7 +8,7 @@ export CMIP7_ENV=${HOME}/cmip7_env
 # CMIP/CMOR
 #
 export MIP_TABLE_DIR=${CMIP7_ENV}/share/WCRP-CMIP/cmip7-cmor-tables/tables
-export CMOR_DRS_VERSION="v20261211"
+export CMOR_DRS_VERSION="v20261223"
 
 #
 # mipconv/libgtool3
