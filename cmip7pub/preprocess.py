@@ -38,7 +38,7 @@ _PREPROCESS_EXPRS = {
         'tntscpbl': 'ATM:dtlsc ATM:dtvdf ATM:dtcph ADD ADD',
     },
     'ocean': {
-        'zos': 'OCN:sho OCN:hig 0.9 MUL OCN:hsg 0.33 MUL ADD ADD',
+        # 'zos': 'OCN:sho OCN:hig 0.9 MUL OCN:hsg 0.33 MUL ADD ADD',
     },
 }
 

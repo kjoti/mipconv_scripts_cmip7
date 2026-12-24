@@ -163,13 +163,14 @@ _MIROC_FILENAME = {
     },
     'ocean': {
         # 2D
+        'hfds':   ('OCN', 'ofhfds'),
         'rsntds': ('OCN', 'swabs'),
         'sos':    ('OCN', 'sss'),
         'tauuo':  ('OCN', 'otaux'),
         'tauvo':  ('OCN', 'otauy'),
         'tos':    ('OCN', 'sst'),
         'wfo':    ('OCN', 'fw'),
-        'hfds':   ('OCN', 'ofhfds'),
+        'zos':    ('OCN', 'shod'),
         # 3D
         'hfx':    ('OCN', 'ftx'),
         'hfy':    ('OCN', 'fty'),
