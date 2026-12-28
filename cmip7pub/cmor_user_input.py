@@ -117,7 +117,8 @@ def gen_user_input(exp_id: str, run_no: int, cmip7name: str) -> str:
     """
     expt = exp.lookup_experiment(exp_id)
 
-    attrs = _REQUIRED_BY_CMOR
+    attrs = {}
+    attrs.update(_REQUIRED_BY_CMOR)
     attrs.update(_REQUIRED_BY_CMIP7)
     attrs.update(model.ATTRIBUTES)
 
