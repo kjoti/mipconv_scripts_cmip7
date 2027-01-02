@@ -7,7 +7,7 @@ import pathlib
 
 from . import cmip7_cv_utils as cv_utils
 from . import cmip7_variable_name as vn
-from . import model
+from . import model, experiment
 from .basic_terms import Experiment, Variant
 
 #
@@ -249,9 +249,9 @@ def experiment_path(expt: Experiment, run_no: int) -> pathlib.Path:
     """
     Path to the experiment.
     """
-    return pathlib.Path(_DATAROOT,
-                        expt.name,
-                        expt.label.format(run_no))
+    subdirs = experiment.subdirs(expt, run_no)
+
+    return pathlib.Path(_DATAROOT, *subdirs)
 
 
 def list_datapaths(expt: Experiment, run_no: int, cmip7name: str):

@@ -3,7 +3,12 @@ experiment_miroc7.py -- Experiments performed by MIROC7
 """
 from .basic_terms import Date, Experiment, Variant
 
-__all__ = ['BRANCH_TIME_IN_PARENT', 'EXPERIMENTS', 'RUN_VARIANTS']
+__all__ = [
+    'BRANCH_TIME_IN_PARENT',
+    'EXPERIMENTS',
+    'RUN_VARIANTS',
+    'subdirs',
+]
 
 # Aliases
 Exp = Experiment
@@ -95,3 +100,10 @@ BRANCH_TIME_IN_PARENT = {
 # }
 RUN_VARIANTS = {
 }
+
+
+def subdirs(expt: Experiment, run_no: int) -> list[str]:
+    """
+    Return sub-directories for the experiment (MIROC7).
+    """
+    return [expt.name, expt.label.format(run_no)]
