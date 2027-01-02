@@ -16,9 +16,8 @@ _MIPCONV_EXE = os.getenv('MIPCONV_EXE')
 if _MIPCONV_EXE is None:
     raise RuntimeError('The environment variable MIPCONV_EXE must be set.')
 
-# FIX LATER
 _CMIP7_ENV = os.getenv('CMIP7_ENV') or './'
-_DEPTHFILE = f'{_CMIP7_ENV}/data/depth'
+_DEPTHFILE = f'{_CMIP7_ENV}/data/ocean/deptho'
 
 #
 # Mapping from root names to variable options (for MIROC).
