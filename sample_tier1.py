@@ -167,6 +167,7 @@ def process_var_with_expr(expt: cmip7pub.Experiment, run_no: int,
 
     tmpfiles = cmip7pub.apply_expression(tmpdir, in_data, expr)
     cmip7pub.mipconv(_OUTDIR, expt, run_no, name, tmpfiles)
+    cmip7pub.repack(_OUTDIR, expt, run_no, name)
 
 
 def process_var(expt: cmip7pub.Experiment, run_no: int, name: str):
@@ -179,6 +180,7 @@ def process_var(expt: cmip7pub.Experiment, run_no: int, name: str):
             raise NoData(f'{path}: No such file')
 
     cmip7pub.mipconv(_OUTDIR, expt, run_no, name, datapaths)
+    cmip7pub.repack(_OUTDIR, expt, run_no, name)
 
 
 def process_run(exp_id: str, run_no: int, cmip7names: list[str]):

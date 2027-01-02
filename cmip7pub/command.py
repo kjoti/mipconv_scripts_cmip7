@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 from . import cmip7_variable_name as vn
-from . import datapath, model
+from . import datapath, experiment, model
 from .basic_terms import Experiment
 from .cmor_user_input import gen_user_input
 
@@ -138,3 +138,20 @@ def mipconv(outdir: pathlib.Path, expt: Experiment, run_no: int,
 
     finally:
         os.unlink(user_input)
+
+
+def repack(outdir: pathlib.Path, expt: Experiment, run_no: int,
+           cmip7name: str):
+    """
+    Invoke `cmip7repack` for output files ('*.nc').
+    """
+    variant = experiment.variant(expt, run_no)
+    filepath = datapath.output_path(expt, variant, cmip7name)
+    outpath = outdir.joinpath(filepath)
+
+    repack_command = f"""
+PATH={_CMIP7_ENV}/bin:${{PATH}}
+
+find {outpath} -name '*.nc' | xargs cmip7repack -o
+"""
+    subprocess.run(['/bin/sh', '-c', repack_command], check=True)

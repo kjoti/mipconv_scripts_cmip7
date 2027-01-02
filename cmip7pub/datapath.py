@@ -5,9 +5,10 @@ import glob
 import os
 import pathlib
 
+from . import cmip7_cv_utils as cv_utils
 from . import cmip7_variable_name as vn
 from . import model
-from .basic_terms import Experiment
+from .basic_terms import Experiment, Variant
 
 #
 # The directory where the input data exist.
@@ -273,3 +274,70 @@ def glob_datapaths(rootdir: str, subpattern: str):
     List the datapath with glob-pattern.
     """
     return [pathlib.Path(x) for x in glob.glob(f'{rootdir}/{subpattern}')]
+
+
+def _expand_template(tmpl: str, kwdict: dict) -> list[str]:
+    """
+    Expand a string "...<keyword1>...<keyword2>...".
+
+    keyword? is expanded with `kwdict`.
+    """
+    elems = []
+
+    in_keyword = False
+    word = ""
+    for ch in tmpl:
+        if in_keyword:
+            if ch == '>':
+                elems.append(kwdict[word])
+                in_keyword = False
+                word = ""
+                continue
+            if ch == '<':
+                raise RuntimeError("Invalid template (tmpl)")
+        else:
+            if ch == '<':
+                if word != "":
+                    elems.append(word)
+                    word = ""
+                in_keyword = True
+                continue
+            if ch == '>':
+                raise RuntimeError("Invalid template (tmpl)")
+
+        word += ch
+
+    if word != "":
+        elems.append(word)
+
+    return elems
+
+
+def output_path(expt: Experiment, var: Variant,
+                cmip7name: str) -> pathlib.Path:
+    """
+    Return a path to output files.
+    """
+    realm, root, suffix, freq, region = vn.decompose_cmip7_name(cmip7name)
+
+    kwdict = {
+        'drs_specs': cv_utils._CV['drs_specs'],
+        'mip_era': cv_utils._CV['mip_era'],
+        'activity_id': cv_utils.activity_id(expt.name),
+        'experiment_id': expt.name,
+        'variant_label': str(var),
+        'region': region,
+        'frequency': freq,
+        'variable_id': root,
+        'branding_suffix': suffix,
+        'grid_label': model.GRID_BY_REALM[realm].label,
+        'version': os.getenv('CMOR_DRS_VERSION') or '',
+    }
+    kwdict.update(model.ATTRIBUTES)
+
+    tmpl = cv_utils.entries_in_CV('DRS')['directory_path_template']
+    path = _expand_template(tmpl, kwdict)
+    while path[-1] == '':
+        path.pop(-1)
+
+    return pathlib.Path(*path)
